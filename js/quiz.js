@@ -39,6 +39,17 @@ window.criarQuiz = function criarQuiz(raiz, itens, opcoes = {}) {
     if (foco) enunciado.focus({ preventScroll: true });
   }
 
+  // Ordem de exibição das alternativas (índices originais), sorteada uma vez
+  // por questão neste simulado. O edital pode desligar com embaralharAlternativas: false.
+  const ordens = new Map();
+  function ordemDe({ q, edital }) {
+    if (!ordens.has(q.uid)) {
+      const base = q.alternativas.map((_, i) => i);
+      ordens.set(q.uid, edital.embaralharAlternativas === false ? base : Banco.embaralhar(base));
+    }
+    return ordens.get(q.uid);
+  }
+
   function responder(chave) {
     const { q } = itens[atual];
     if (respostas.has(q.uid)) return;
@@ -58,9 +69,11 @@ window.criarQuiz = function criarQuiz(raiz, itens, opcoes = {}) {
       el("span", { class: "etiqueta tema" }, tema ? tema.nome : q.tema));
     enunciado.textContent = `${atual + 1}. ${q.pergunta}`;
 
-    alternativas.replaceChildren(...q.alternativas.map((texto, chave) => {
+    const ordem = ordemDe(itens[atual]);
+    const letra = (chave) => LETRAS[ordem.indexOf(chave)];
+    alternativas.replaceChildren(...ordem.map((chave, posicao) => {
       const b = el("button", { type: "button", class: "alternativa", onclick: () => responder(chave) },
-        el("strong", {}, `${LETRAS[chave]})`), el("span", {}, texto));
+        el("strong", {}, `${LETRAS[posicao]})`), el("span", {}, q.alternativas[chave]));
       if (marcada !== undefined) {
         b.disabled = true;
         if (chave === q.correta) { b.classList.add("certa"); b.append(el("span", { class: "marca", "aria-label": "correta" }, "✓")); }
@@ -75,7 +88,7 @@ window.criarQuiz = function criarQuiz(raiz, itens, opcoes = {}) {
       const acertou = marcada === q.correta;
       feedback.classList.add(acertou ? "ok" : "erro");
       feedback.append(
-        el("strong", {}, `${acertou ? "Você acertou!" : `Você marcou ${LETRAS[marcada]}.`} Resposta correta: ${LETRAS[q.correta]}) ${q.alternativas[q.correta]}`),
+        el("strong", {}, `${acertou ? "Você acertou!" : `Você marcou ${letra(marcada)}.`} Resposta correta: ${letra(q.correta)}) ${q.alternativas[q.correta]}`),
         q.explicacao ? el("p", {}, q.explicacao) : null,
         q.fonte ? el("small", {}, `Fonte · ${q.fonte}`) : null);
     }
@@ -162,7 +175,7 @@ window.criarQuiz = function criarQuiz(raiz, itens, opcoes = {}) {
     if (ev.target.closest && ev.target.closest("input, select, textarea")) return;
     const { q } = itens[atual];
     const i = LETRAS.slice(0, q.alternativas.length).indexOf(ev.key.toUpperCase());
-    if (i >= 0) { ev.preventDefault(); responder(i); }
+    if (i >= 0) { ev.preventDefault(); responder(ordemDe(itens[atual])[i]); }
     else if (ev.key === "ArrowRight" && atual < itens.length - 1) { ev.preventDefault(); ir(atual + 1); }
     else if (ev.key === "ArrowLeft" && atual > 0) { ev.preventDefault(); ir(atual - 1); }
   }

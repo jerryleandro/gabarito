@@ -12,6 +12,8 @@ Banco.registrar({
   cor: "#2d3a8c",
   titulo: "Título da página do edital",
   descricao: "Uma ou duas frases que aparecem no cartão da home e no topo da página.",
+  // As alternativas aparecem embaralhadas a cada simulado. Use false para manter a ordem escrita.
+  embaralharAlternativas: true,
   // Texto opcional exibido acima do resumão.
   introducao: "",
   // Opcional: números de destaque exibidos no topo da página.
