@@ -46,7 +46,19 @@
         el("h3", {}, t.nome),
         comBotao ? el("button", { type: "button", onclick: () => abrir(`tema-${t.id}`, true) }, `Praticar · ${plural(contagem(t.id), "questão", "questões")}`) : null),
       (t.resumo || []).map((p) => el("p", {}, p)),
-      t.referencia ? el("small", {}, `Referência · ${t.referencia}`) : null);
+      t.referencia ? el("small", {}, `Referência · ${t.referencia}`) : null,
+      materialDoTema(t));
+  }
+
+  // Apostilas do CFAQ ligadas a este tema (data/materiais.js), quando o edital tiver material.
+  function materialDoTema(t) {
+    const m = window.MATERIAIS;
+    if (!m || m.edital !== e.id) return null;
+    const arquivos = m.disciplinas.filter((d) => d.tema === t.id).flatMap((d) => d.arquivos);
+    if (!arquivos.length) return null;
+    return el("div", { class: "material-tema" },
+      el("strong", {}, "Material de estudo"),
+      el("ul", {}, arquivos.map((a) => el("li", {}, el("a", { href: a.arquivo, target: "_blank", rel: "noopener" }, a.titulo)))));
   }
 
   function conteudoAba(aba) {

@@ -205,3 +205,15 @@ legend { font-weight: 700; font-size: 1.15rem; line-height: 1.45; padding: 0; ma
   .card { box-shadow: none; break-inside: avoid; }
   [role="tabpanel"][hidden] { display: block !important; }
 }
+
+/* Material de estudo */
+.busca-material { display: flex; align-items: center; gap: .6rem; margin: 1rem 0 1.2rem; }
+.busca-material input { flex: 1; max-width: 26rem; }
+.lista-material { display: grid; gap: 1rem; }
+.disciplina h2 { font-size: 1.15rem; margin: 0; display: flex; gap: .6rem; align-items: baseline; }
+.numero-romano { font-family: system-ui, sans-serif; font-size: .8rem; font-weight: 700; color: var(--accent-ink); background: #fbe9c2; border-radius: .4rem; padding: .1rem .45rem; }
+.arquivos { margin: .8rem 0 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+.arquivos a { font-weight: 600; }
+.material-tema { margin-top: 1rem; padding-top: .8rem; border-top: 1px dashed var(--line); }
+.material-tema ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.topo nav { flex-wrap: wrap; }

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const raiz = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const porta = Number(process.argv[2]) || 5180;
-const tipos = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon" };
+const tipos = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".pdf": "application/pdf" };
 
 createServer(async (req, res) => {
   let caminho = decodeURIComponent(new URL(req.url, "http://x").pathname);
