@@ -3,7 +3,7 @@
 "use strict";
 
 window.criarQuiz = function criarQuiz(raiz, itens, opcoes = {}) {
-  const { el, LETRAS, plural } = Banco;
+  const { el, preencher, LETRAS, plural } = Banco;
   const respostas = new Map();
   let atual = 0;
   let finalizado = false;
@@ -19,8 +19,10 @@ window.criarQuiz = function criarQuiz(raiz, itens, opcoes = {}) {
   const proxima = el("button", { type: "button", onclick: () => ir(atual + 1) }, "Próxima →");
   const concluir = el("button", { type: "button", class: "primario", onclick: mostrarResultado }, "Ver resultado");
   const dica = el("small", { class: "dica" }, "Atalhos: A–", LETRAS[3], " responde · ← → navega");
+  const textoBase = el("details", { class: "texto-base", open: true, hidden: true });
+  let textoAtual = null;
   const cartao = el("div", { class: "card quiz-cartao" },
-    meta, el("fieldset", {}, enunciado, alternativas), feedback,
+    meta, textoBase, el("fieldset", {}, enunciado, alternativas), feedback,
     el("div", { class: "acoes" }, anterior, proxima, concluir, dica));
   const resultado = el("div", { class: "resultado", hidden: true, tabindex: "-1" });
   const quiz = el("div", { class: "quiz" }, el("div", { class: "quiz-topo" }, placar, progresso), cartao, resultado);
@@ -64,9 +66,18 @@ window.criarQuiz = function criarQuiz(raiz, itens, opcoes = {}) {
     const tema = Banco.tema(edital, q.tema);
     placar.textContent = `Questão ${atual + 1} de ${itens.length} · ${respostas.size} respondidas · ${plural(acertos(), "acerto", "acertos")}`;
     barra.style.width = `${(respostas.size / itens.length) * 100}%`;
-    meta.replaceChildren(
+    preencher(meta, 
       opcoes.mostrarEdital ? el("span", { class: "etiqueta" }, edital.concurso) : null,
       el("span", { class: "etiqueta tema" }, tema ? tema.nome : q.tema));
+    const texto = q.texto ? edital.textos[q.texto] : null;
+    textoBase.hidden = !texto;
+    if (texto && textoAtual !== texto) {
+      preencher(textoBase, 
+        el("summary", {}, `Texto-base · ${texto.titulo}`),
+        (texto.paragrafos || []).map((p) => el("p", {}, p)),
+        texto.fonte ? el("small", {}, texto.fonte) : null);
+    }
+    textoAtual = texto;
     enunciado.textContent = `${atual + 1}. ${q.pergunta}`;
 
     const ordem = ordemDe(itens[atual]);
@@ -127,7 +138,7 @@ window.criarQuiz = function criarQuiz(raiz, itens, opcoes = {}) {
       pct >= 60 ? "Bom resultado. Revise os temas com menos acertos." :
       "Continue praticando: revise o resumão dos temas abaixo.";
 
-    resultado.replaceChildren(
+    preencher(resultado, 
       el("div", { class: "card resultado-cartao" },
         el("div", { class: "anel", style: `--pct:${pct}` }, el("strong", {}, `${pct}%`), el("span", {}, "de acerto")),
         el("div", {},

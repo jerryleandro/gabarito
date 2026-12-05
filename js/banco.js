@@ -11,14 +11,15 @@ window.Banco = (() => {
 
   function validar(e) {
     const problemas = [];
-    if (!e || typeof e.id !== "string") return ["edital sem id"];
     const temas = new Set((e.temas || []).map((t) => t.id));
     if (!temas.size) problemas.push("nenhum tema");
+    e.textos ||= {};
     e.questoes = (e.questoes || []).filter((q, i) => {
       const ok = temas.has(q.tema) && typeof q.pergunta === "string" &&
         Array.isArray(q.alternativas) && q.alternativas.length >= 2 && q.alternativas.length <= 5 &&
-        Number.isInteger(q.correta) && q.correta >= 0 && q.correta < q.alternativas.length;
-      if (!ok) problemas.push(`questão ${i + 1} inválida e ignorada`);
+        Number.isInteger(q.correta) && q.correta >= 0 && q.correta < q.alternativas.length &&
+        (!q.texto || e.textos[q.texto]);
+      if (!ok) problemas.push(`questão ${i + 1} (${q.tema}) inválida e ignorada`);
       return ok;
     });
     e.questoes.forEach((q, i) => { q.uid = `${e.id}#${i}`; });
@@ -26,10 +27,22 @@ window.Banco = (() => {
   }
 
   function registrar(e) {
-    const problemas = validar(e);
-    if (problemas.length) console.warn(`[Banco] ${e && e.id}:`, problemas.join("; "));
-    if (e && e.id && !editais.some((x) => x.id === e.id)) editais.push(e);
+    if (!e || typeof e.id !== "string") { console.warn("[Banco] edital sem id ignorado"); return; }
+    if (!editais.some((x) => x.id === e.id)) editais.push(e);
   }
+
+  // Arquivos extras de um edital (listados em "arquivos") acrescentam questões
+  // de um tema em formato compacto: [pergunta, alternativas, correta, explicacao, fonte?]
+  // "padrao" aplica campos a todas, por exemplo { texto: "t1" } nas questões de um texto-base.
+  const pendentes = [];
+  function adicionarQuestoes(editalId, temaId, lista, padrao = {}) {
+    pendentes.push({ editalId, questoes: lista.map((q) => Array.isArray(q)
+      ? { tema: temaId, ...padrao, pergunta: q[0], alternativas: q[1], correta: q[2], explicacao: q[3], ...(q[4] ? { fonte: q[4] } : {}) }
+      : { tema: temaId, ...padrao, ...q }) });
+  }
+  // Textos-base compartilhados por várias questões: { id: { titulo, paragrafos: [], fonte } }
+  const textosPendentes = [];
+  function adicionarTextos(editalId, textos) { textosPendentes.push({ editalId, textos }); }
 
   function carregarScript(src) {
     return new Promise((resolve, reject) => {
@@ -48,6 +61,17 @@ window.Banco = (() => {
       const ids = window.CATALOGO || [];
       await Promise.all(ids.map((id) =>
         carregarScript(`${base}data/editais/${encodeURIComponent(id)}.js`).catch((err) => console.error(err))));
+      await Promise.all(editais.flatMap((e) => (e.arquivos || []).map((arq) =>
+        carregarScript(`${base}data/editais/${arq}`).catch((err) => console.error(err)))));
+      for (const e of editais) {
+        for (const p of textosPendentes) if (p.editalId === e.id) e.textos = { ...e.textos, ...p.textos };
+        const temas = (e.temas || []).map((t) => t.id);
+        const extras = pendentes.filter((p) => p.editalId === e.id).flatMap((p) => p.questoes)
+          .sort((a, b) => temas.indexOf(a.tema) - temas.indexOf(b.tema));
+        e.questoes = [...(e.questoes || []), ...extras];
+        const problemas = validar(e);
+        if (problemas.length) console.warn(`[Banco] ${e.id}:`, problemas.join("; "));
+      }
       editais.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
       return editais;
     })();
@@ -82,6 +106,12 @@ window.Banco = (() => {
   }
 
   // Cria elementos sem innerHTML: el("p", {class: "x"}, "texto", outroEl)
+  // Como replaceChildren, mas ignora null/false e achata listas.
+  function preencher(no, ...filhos) {
+    no.replaceChildren(...filhos.flat(Infinity).filter((f) => f != null && f !== false));
+    return no;
+  }
+
   function el(tag, attrs = {}, ...filhos) {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -117,6 +147,6 @@ window.Banco = (() => {
       el("p", {}, "Verifique se data/catalogo.js lista os editais e se os arquivos existem em data/editais/.")));
   }
 
-  return { registrar, carregar, porId, tema, embaralhar, sortearEquilibrado, el, plural, param,
+  return { registrar, adicionarQuestoes, adicionarTextos, carregar, porId, tema, embaralhar, sortearEquilibrado, el, preencher, plural, param,
     historico, salvarResultado, limparHistorico, erroCarregamento, LETRAS };
 })();

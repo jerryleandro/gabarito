@@ -155,6 +155,11 @@ select, input[type="search"], input[type="number"] { border: 1px solid var(--lin
 .progresso { height: .5rem; background: #e5e2d8; border-radius: 99px; overflow: hidden; }
 .progresso span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ok), #58b37d); border-radius: 99px; transition: width .3s; }
 .quiz-meta { margin-bottom: .6rem; }
+.texto-base { background: #f7f5ee; border: 1px solid var(--line); border-radius: .7rem; padding: .6rem 1rem; margin: .4rem 0 1rem; }
+.texto-base summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+.texto-base[open] { max-height: 26rem; overflow-y: auto; }
+.texto-base p { margin: .6rem 0; text-indent: 1.5em; font-family: Georgia, serif; font-size: .98rem; line-height: 1.7; }
+.texto-base small { display: block; text-align: right; }
 fieldset { border: 0; padding: 0; margin: .4rem 0; min-width: 0; }
 legend { font-weight: 700; font-size: 1.15rem; line-height: 1.45; padding: 0; margin-bottom: .8rem; }
 .alternativa { display: flex; justify-content: flex-start; align-items: baseline; width: 100%; text-align: left; margin: .45rem 0; padding: .7rem .95rem; }

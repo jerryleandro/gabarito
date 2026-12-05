@@ -109,7 +109,7 @@
     if (rolar) barra.scrollIntoView({ behavior: "smooth" });
   }
 
-  conteudo.replaceChildren(barra, paineis,
+  Banco.preencher(conteudo, barra, paineis,
     e.fontes && e.fontes.length ? el("section", { class: "secao fontes" },
       el("h3", {}, "Fontes"),
       el("ul", {}, e.fontes.map((f) => el("li", {}, f.url ? el("a", { href: f.url, target: "_blank", rel: "noopener" }, f.texto) : f.texto))),

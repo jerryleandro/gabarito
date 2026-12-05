@@ -22,6 +22,24 @@ Links diretos também funcionam, por exemplo `simulado.html?edital=tangara-rn-20
 Pronto: o edital aparece na home, ganha sua página e entra no montador de simulados.
 Questões com erro de formato são ignoradas e avisadas no console do navegador (F12).
 
+### Bancos grandes: um arquivo por tema
+
+Para editais com muitas questões (como o da Transpetro, com 100+ por tema), liste os arquivos extras em `arquivos` e escreva cada um no formato compacto:
+
+```js
+// data/editais/meu-edital.js
+Banco.registrar({ id: "meu-edital", temas: [...], arquivos: ["meu-edital/tema-a.js"] });
+
+// data/editais/meu-edital/tema-a.js
+Banco.adicionarQuestoes("meu-edital", "tema-a", [
+  // [pergunta, [alternativas A–E], índice da correta, explicação, fonte opcional]
+  ["Enunciado…", ["A", "B", "C", "D", "E"], 2, "Por que a C está certa.", "Edital, item 5"],
+]);
+```
+
+Textos-base (interpretação de texto) entram com `Banco.adicionarTextos(id, { "t1": { titulo, paragrafos: [...], fonte } })`, e as questões que dependem dele recebem um quarto argumento: `Banco.adicionarQuestoes(id, tema, lista, { texto: "t1" })`.
+As alternativas são embaralhadas a cada simulado (desligue com `embaralharAlternativas: false` no edital).
+
 ## Rodar localmente
 
 Abra `index.html` no navegador ou rode o servidor de teste:
