@@ -121,7 +121,7 @@ window.Banco = (() => {
       else if (k === "hidden" || k === "disabled") n[k] = Boolean(v);
       else n.setAttribute(k, v === true ? "" : String(v));
     }
-    n.append(...filhos.flat().filter((f) => f != null && f !== false));
+    n.append(...filhos.flat(Infinity).filter((f) => f != null && f !== false));
     return n;
   }
 
