@@ -52,15 +52,15 @@ e acesse http://localhost:5180.
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório no GitHub (ex.: `simulados-concursos`) e envie este projeto:
+1. Crie um repositório no GitHub (este: `jerryleandro/gabarito`) e envie este projeto:
 
    ```powershell
-   git remote add origin https://github.com/<seu-usuario>/simulados-concursos.git
+   git remote add origin https://github.com/jerryleandro/gabarito.git
    git push -u origin main
    ```
 
 2. No GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, pasta `/ (root)`, **Save**.
-3. Em um ou dois minutos o site fica em `https://<seu-usuario>.github.io/simulados-concursos/`.
+3. Em um ou dois minutos o site fica em `https://jerryleandro.github.io/gabarito/`.
 
 Cada `git push` depois disso atualiza o site.
 
