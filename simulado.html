@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montar simulado · Gabarito</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f2b33d'/><text x='16' y='23' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%2317203a'>G</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="index.html"><i aria-hidden="true">G</i>Gabarito</a>
+  <nav aria-label="Principal"><a href="index.html">Início</a><a href="index.html#editais">Editais</a><a href="simulado.html" aria-current="page">Montar simulado</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="secao" id="montador" aria-labelledby="titulo-montador">
+    <h1 id="titulo-montador" style="font-size:clamp(2rem,5vw,3rem)">Monte seu simulado</h1>
+    <p class="meta" style="font-size:1rem">Escolha o edital, os temas e a quantidade. As questões são sorteadas equilibrando os temas escolhidos.</p>
+    <div class="montador">
+      <div class="card etapa"><h2><span>1</span>Edital e concurso</h2><div class="opcoes-edital" id="editais" role="radiogroup" aria-label="Edital"><p class="meta">Carregando…</p></div></div>
+      <div class="card etapa"><h2><span>2</span>Temas</h2>
+        <div class="modo-temas" role="group" aria-label="Quais temas">
+          <button type="button" id="modo-todos" aria-pressed="true">Todos os temas</button>
+          <button type="button" id="modo-especificos" aria-pressed="false">Escolher temas específicos</button>
+        </div>
+        <div class="opcoes-edital" id="temas" role="group" aria-label="Temas" hidden></div>
+        <p class="meta" id="aviso-temas" role="alert" hidden>Selecione pelo menos um tema.</p>
+      </div>
+      <div class="card etapa"><h2><span>3</span>Quantidade e ordem</h2>
+        <div class="config">
+          <label>Número de questões<select id="quantidade"></select></label>
+          <label class="check"><input type="checkbox" id="aleatorio" checked> Sortear em ordem aleatória</label>
+        </div>
+      </div>
+      <div class="resumo-selecao"><p id="resumo" aria-live="polite"></p><button type="button" class="primario" id="iniciar">Iniciar simulado →</button></div>
+    </div>
+  </section>
+
+  <section class="secao" id="area-quiz" aria-labelledby="titulo-quiz" hidden>
+    <div class="secao-topo"><div><div class="sobrelinha" style="color:var(--muted)" id="sub-quiz"></div><h2 id="titulo-quiz" tabindex="-1">Simulado</h2></div><button type="button" id="alterar">← Alterar seleção</button></div>
+    <div id="quiz"></div>
+  </section>
+</main>
+<footer class="rodape"><div class="wrap"><span>Gabarito · simulados para concursos</span><span>Dica: use as teclas A–D para responder.</span></div></footer>
+<noscript><p class="wrap">Ative o JavaScript no navegador para usar o site.</p></noscript>
+<script src="js/banco.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/simulado.js"></script>
+</body>
+</html>

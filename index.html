@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabarito · Simulados para concursos</title>
+<meta name="description" content="Banco de questões comentadas por edital e por tema. Estude o resumão e monte simulados personalizados.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f2b33d'/><text x='16' y='23' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%2317203a'>G</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="index.html"><i aria-hidden="true">G</i>Gabarito</a>
+  <nav aria-label="Principal"><a href="index.html" aria-current="page">Início</a><a href="index.html#editais">Editais</a><a href="simulado.html">Montar simulado</a></nav>
+</div></header>
+
+<section class="heroi">
+  <div class="wrap">
+    <div class="sobrelinha">Banco de questões para concursos</div>
+    <h1>Estude pelo edital.<br><em>Treine</em> com simulados.</h1>
+    <p>Escolha o concurso, revise o resumão de cada tema e resolva questões comentadas. Monte simulados com todos os temas do edital ou só com os que você precisa reforçar.</p>
+    <div class="heroi-acoes">
+      <a class="botao primario" href="simulado.html">Montar simulado</a>
+      <a class="botao fantasma" href="#editais">Ver editais</a>
+    </div>
+    <div class="heroi-numeros" id="numeros" aria-label="O banco em números"></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="secao" id="editais" aria-labelledby="titulo-editais">
+    <div class="secao-topo">
+      <h2 id="titulo-editais">Editais disponíveis</h2>
+      <div class="busca"><label for="busca" class="meta">Buscar</label><input type="search" id="busca" placeholder="Concurso, banca, UF ou tema…"></div>
+    </div>
+    <div class="grade" id="grade" aria-live="polite"><p class="vazio">Carregando editais…</p></div>
+  </section>
+
+  <section class="secao" id="bloco-historico" aria-labelledby="titulo-historico" hidden>
+    <div class="secao-topo"><h2 id="titulo-historico">Seus últimos simulados</h2><button type="button" id="limpar">Limpar histórico</button></div>
+    <ul class="historico" id="historico"></ul>
+    <p class="meta">O histórico fica salvo só neste navegador.</p>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-como">
+    <h2 id="titulo-como">Como funciona</h2>
+    <div class="passos">
+      <div class="card passo"><h3>Escolha o edital</h3><p>Cada concurso tem sua página, com os temas cobrados separados em abas.</p></div>
+      <div class="card passo"><h3>Revise o resumão</h3><p>Leia o resumo de cada tema e pratique as questões dele na mesma aba.</p></div>
+      <div class="card passo"><h3>Faça o simulado</h3><p>Selecione todos os temas ou só os específicos, defina a quantidade e veja seu desempenho por tema.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape"><div class="wrap"><span>Gabarito · simulados para concursos</span><span>Questões inéditas e comentadas para estudo.</span></div></footer>
+
+<script src="js/banco.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
