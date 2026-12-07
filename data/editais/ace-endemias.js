@@ -62,11 +62,12 @@ Banco.registrar({
     },
     {
       id: "endemias",
-      nome: "Doença de Chagas, esquistossomose e malária",
+      nome: "Doenças endêmicas e parasitárias",
       resumo: [
         "Doença de Chagas: causada pelo Trypanosoma cruzi e transmitida pelas fezes do triatomíneo (barbeiro), que defeca durante ou logo após a picada; há também transmissão oral (alimentos contaminados, como açaí e caldo de cana), transfusional e congênita. O sinal de Romaña é um edema bipalpebral unilateral da fase aguda; na fase crônica, aparecem cardiopatia e megavísceras.",
         "Esquistossomose: causada pelo Schistosoma mansoni. Os ovos eliminados nas fezes liberam o miracídio na água, que infecta caramujos do gênero Biomphalaria; deles saem as cercárias, que penetram ativamente a pele humana. A forma grave cursa com hepatoesplenomegalia e ascite (barriga d'água). O saneamento é a principal medida de controle.",
         "Malária: causada por protozoários do gênero Plasmodium (no Brasil, sobretudo P. vivax e P. falciparum) e transmitida pela picada da fêmea do mosquito Anopheles, principalmente ao entardecer e ao amanhecer. A maioria dos casos ocorre na Amazônia Legal. O diagnóstico é feito pela gota espessa ou por teste rápido, e o P. vivax pode causar recaídas.",
+        "Outras doenças cobradas: filariose linfática (Wuchereria bancrofti, transmitida pelo Culex quinquefasciatus), febre maculosa (Rickettsia rickettsii, transmitida pelo carrapato-estrela, Amblyomma), hanseníase (Mycobacterium leprae, transmitida por vias aéreas superiores no convívio prolongado), tuberculose (Mycobacterium tuberculosis), geo-helmintíases (ascaridíase, ancilostomíase, tricuríase), teníase/cisticercose, tracoma (Chlamydia trachomatis), oncocercose (Onchocerca volvulus, transmitida pelo borrachudo) e peste (Yersinia pestis, transmitida pela pulga de roedores).",
       ],
       referencia: "Guia de Vigilância em Saúde (MS)",
     },
