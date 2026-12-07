@@ -1,0 +1,36 @@
+// PRF · Tema: Direito constitucional · itens Certo/Errado no estilo Cebraspe
+{
+const C = ["Certo", "Errado"];
+Banco.adicionarQuestoes("prf-policial", "constitucional", [
+  ["A casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo em caso de flagrante delito ou desastre, para prestar socorro ou, durante o dia, por determinação judicial.", C, 0, "Art. 5º, XI.", "CF, art. 5º, XI"],
+  ["Em caso de flagrante delito, o ingresso no domicílio sem consentimento só é permitido durante o dia.", C, 1, "No flagrante delito, no desastre e para prestar socorro, o ingresso é permitido a qualquer hora. A restrição ao período diurno vale para a ordem judicial.", "CF, art. 5º, XI"],
+  ["Ninguém será obrigado a fazer ou deixar de fazer alguma coisa senão em virtude de lei.", C, 0, "Princípio da legalidade, art. 5º, II.", "CF, art. 5º, II"],
+  ["É livre a manifestação do pensamento, sendo permitido o anonimato.", C, 1, "A Constituição veda o anonimato (art. 5º, IV).", "CF, art. 5º, IV"],
+  ["Todos podem reunir-se pacificamente, sem armas, em locais abertos ao público, independentemente de autorização, desde que não frustrem outra reunião anteriormente convocada para o mesmo local, sendo apenas exigido prévio aviso à autoridade competente.", C, 0, "Art. 5º, XVI: exige-se aviso, não autorização.", "CF, art. 5º, XVI"],
+  ["A prática do racismo constitui crime inafiançável e imprescritível, sujeito à pena de reclusão.", C, 0, "Art. 5º, XLII.", "CF, art. 5º, XLII"],
+  ["A tortura, o tráfico ilícito de entorpecentes, o terrorismo e os crimes hediondos são imprescritíveis.", C, 1, "São inafiançáveis e insuscetíveis de graça ou anistia (art. 5º, XLIII). Imprescritíveis são o racismo e a ação de grupos armados contra a ordem constitucional.", "CF, art. 5º, XLIII e XLIV"],
+  ["Ninguém será preso senão em flagrante delito ou por ordem escrita e fundamentada de autoridade judiciária competente, salvo nos casos de transgressão militar ou crime propriamente militar, definidos em lei.", C, 0, "Art. 5º, LXI.", "CF, art. 5º, LXI"],
+  ["O preso tem direito à identificação dos responsáveis por sua prisão ou por seu interrogatório policial.", C, 0, "Art. 5º, LXIV.", "CF, art. 5º, LXIV"],
+  ["O habeas data é o remédio constitucional adequado para proteger o direito de locomoção ameaçado por ilegalidade ou abuso de poder.", C, 1, "A liberdade de locomoção é protegida pelo habeas corpus. O habeas data assegura o conhecimento e a retificação de informações pessoais.", "CF, art. 5º, LXVIII e LXXII"],
+  ["Qualquer cidadão é parte legítima para propor ação popular que vise a anular ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente e ao patrimônio histórico e cultural.", C, 0, "Art. 5º, LXXIII.", "CF, art. 5º, LXXIII"],
+  ["As normas definidoras dos direitos e garantias fundamentais têm aplicação imediata.", C, 0, "Art. 5º, § 1º.", "CF, art. 5º, § 1º"],
+  ["São direitos sociais a educação, a saúde, a alimentação, o trabalho, a moradia, o transporte, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância e a assistência aos desamparados.", C, 0, "Art. 6º, com o transporte incluído pela EC nº 90/2015.", "CF, art. 6º"],
+  ["São brasileiros natos os nascidos no estrangeiro, de pai ou mãe brasileiros, desde que registrados em repartição brasileira competente.", C, 0, "Art. 12, I, c (primeira parte).", "CF, art. 12, I, c"],
+  ["O cargo de Ministro de Estado da Defesa é privativo de brasileiro nato.", C, 0, "Art. 12, § 3º, VII.", "CF, art. 12, § 3º"],
+  ["O cargo de Ministro do Superior Tribunal de Justiça é privativo de brasileiro nato.", C, 1, "Entre os ministros de tribunais, só os do STF precisam ser natos.", "CF, art. 12, § 3º"],
+  ["O alistamento eleitoral e o voto são facultativos para os analfabetos, os maiores de setenta anos e os maiores de dezesseis e menores de dezoito anos.", C, 0, "Art. 14, § 1º, II.", "CF, art. 14"],
+  ["A idade mínima para concorrer ao cargo de Presidente da República é de 30 anos.", C, 1, "Para Presidente, Vice-Presidente e Senador, a idade mínima é de 35 anos (art. 14, § 3º, VI, a).", "CF, art. 14, § 3º"],
+  ["É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos previstos na Constituição.", C, 0, "Art. 15.", "CF, art. 15"],
+  ["No sistema presidencialista adotado pelo Brasil, o Presidente da República exerce, ao mesmo tempo, as funções de chefe de Estado e de chefe de governo.", C, 0, "O Poder Executivo é exercido pelo Presidente, auxiliado pelos Ministros de Estado (art. 76).", "CF, art. 76"],
+  ["Compete privativamente ao Presidente da República sancionar, promulgar e fazer publicar as leis, bem como expedir decretos e regulamentos para sua fiel execução.", C, 0, "Art. 84, IV.", "CF, art. 84, IV"],
+  ["O estado de defesa pode ser decretado pelo Presidente da República para preservar ou restabelecer, em locais restritos e determinados, a ordem pública ou a paz social ameaçadas por grave e iminente instabilidade institucional.", C, 0, "Art. 136.", "CF, art. 136"],
+  ["O estado de sítio pode ser decretado pelo Presidente da República sem autorização do Congresso Nacional, que apenas é comunicado em 24 horas.", C, 1, "O estado de sítio depende de autorização prévia do Congresso Nacional (art. 137). Quem é submetido ao Congresso depois de decretado é o estado de defesa.", "CF, arts. 136 e 137"],
+  ["A ordem social tem como base o primado do trabalho e como objetivo o bem-estar e a justiça sociais.", C, 0, "Art. 193.", "CF, art. 193"],
+  ["A seguridade social compreende um conjunto integrado de ações destinadas a assegurar os direitos relativos à saúde, à previdência e à assistência social.", C, 0, "Art. 194.", "CF, art. 194"],
+  ["A assistência social será prestada somente a quem contribuir para a seguridade social.", C, 1, "A assistência social é prestada a quem dela necessitar, independentemente de contribuição (art. 203).", "CF, art. 203"],
+  ["Todos têm direito ao meio ambiente ecologicamente equilibrado, bem de uso comum do povo, impondo-se ao poder público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações.", C, 0, "Art. 225.", "CF, art. 225"],
+  ["São penalmente inimputáveis os menores de dezoito anos, sujeitos às normas da legislação especial.", C, 0, "Art. 228.", "CF, art. 228"],
+  ["São reconhecidos aos índios sua organização social, costumes, línguas, crenças e tradições, e os direitos originários sobre as terras que tradicionalmente ocupam, competindo à União demarcá-las.", C, 0, "Art. 231.", "CF, art. 231"],
+  ["Os direitos e garantias expressos na Constituição excluem outros decorrentes dos tratados internacionais de que o Brasil seja parte.", C, 1, "Não excluem: o art. 5º, § 2º, diz exatamente o contrário.", "CF, art. 5º, § 2º"],
+]);
+}

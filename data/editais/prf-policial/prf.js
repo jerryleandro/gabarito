@@ -1,0 +1,25 @@
+// PRF · Tema: Legislação relativa à PRF · itens Certo/Errado no estilo Cebraspe
+{
+const C = ["Certo", "Errado"];
+Banco.adicionarQuestoes("prf-policial", "prf", [
+  ["A polícia rodoviária federal é órgão permanente, organizado e mantido pela União e estruturado em carreira, e destina-se, na forma da lei, ao patrulhamento ostensivo das rodovias federais.", C, 0, "Texto do art. 144, § 2º, da Constituição.", "CF, art. 144, § 2º"],
+  ["A segurança pública, dever do Estado, direito e responsabilidade de todos, é exercida para a preservação da ordem pública e da incolumidade das pessoas e do patrimônio.", C, 0, "Caput do art. 144.", "CF, art. 144"],
+  ["A Constituição atribui à Polícia Rodoviária Federal as funções de polícia judiciária da União nos crimes cometidos em rodovias federais.", C, 1, "As funções de polícia judiciária da União cabem, com exclusividade, à Polícia Federal (art. 144, § 1º, IV). A PRF faz o patrulhamento ostensivo.", "CF, art. 144, §§ 1º e 2º"],
+  ["As guardas municipais integram o rol de órgãos de segurança pública enumerados nos incisos do art. 144 da Constituição.", C, 1, "Os incisos listam PF, PRF, PFF, polícias civis, polícias militares e corpos de bombeiros militares e polícias penais. As guardas municipais aparecem no § 8º, fora desse rol.", "CF, art. 144"],
+  ["As polícias penais federal, estaduais e distrital foram incluídas no rol do art. 144 da Constituição pela Emenda Constitucional nº 104/2019.", C, 0, "A EC 104/2019 incluiu o inciso VI.", "CF, art. 144, VI"],
+  ["A Polícia Rodoviária Federal integra o Sistema Nacional de Trânsito.", C, 0, "É um dos órgãos do SNT listados no art. 7º do CTB.", "CTB, art. 7º"],
+  ["Compete à PRF realizar o patrulhamento ostensivo, executando operações relacionadas com a segurança pública, com o objetivo de preservar a ordem, a incolumidade das pessoas, o patrimônio da União e o de terceiros, no âmbito das rodovias e estradas federais.", C, 0, "Competência do art. 20 do CTB.", "CTB, art. 20"],
+  ["Compete à PRF executar a fiscalização de trânsito, autuar e aplicar as penalidades de advertência por escrito e multa e as medidas administrativas cabíveis, nas rodovias e estradas federais.", C, 0, "Competência prevista no art. 20 do CTB, que inclui também a notificação dos infratores e a arrecadação das multas.", "CTB, art. 20"],
+  ["Cabe à PRF efetuar levantamento dos locais de sinistros de trânsito e dos serviços de atendimento, socorro e salvamento de vítimas nas rodovias federais.", C, 0, "Competência do art. 20 do CTB.", "CTB, art. 20"],
+  ["A PRF pode prender em flagrante quem for surpreendido cometendo crime em rodovia federal, pois as autoridades policiais e seus agentes devem prender quem esteja em flagrante delito.", C, 0, "CPP, art. 301. Prender em flagrante não é investigar: o caso é levado à polícia judiciária.", "CPP, art. 301"],
+  ["Como órgão de patrulhamento ostensivo, a PRF tem o inquérito policial como seu principal instrumento de trabalho nos crimes ocorridos nas rodovias federais.", C, 1, "O inquérito é instrumento da polícia judiciária (PF ou polícia civil). A PRF lavra boletins e autos, prende em flagrante e encaminha o caso à autoridade competente.", "CF, art. 144"],
+  ["O Decreto nº 1.655/1995 define a competência da Polícia Rodoviária Federal.", C, 0, "O decreto detalha as competências da PRF.", "Decreto nº 1.655/1995"],
+  ["Por ser estruturada em carreira, a PRF exige concurso público para o ingresso no cargo de Policial Rodoviário Federal.", C, 0, "A estrutura em carreira, somada ao art. 37, II, da CF, impõe ingresso por concurso.", "CF, arts. 37, II, e 144, § 2º"],
+  ["A segurança pública, por ser dever do Estado, não é responsabilidade da sociedade civil.", C, 1, "A Constituição diz que a segurança pública é dever do Estado, direito e responsabilidade de todos.", "CF, art. 144"],
+  ["A Polícia Rodoviária Federal é vinculada ao Ministério da Justiça e Segurança Pública.", C, 0, "A PRF integra a estrutura do Ministério da Justiça e Segurança Pública.", "Estrutura regimental do MJSP"],
+  ["A polícia ferroviária federal, assim como a rodoviária, é órgão permanente organizado e mantido pela União e destina-se ao patrulhamento ostensivo das ferrovias federais.", C, 0, "Art. 144, § 3º.", "CF, art. 144, § 3º"],
+  ["Às polícias militares cabem a polícia ostensiva e a preservação da ordem pública, e às polícias civis, ressalvada a competência da União, as funções de polícia judiciária e a apuração de infrações penais, exceto as militares.", C, 0, "Art. 144, §§ 4º e 5º.", "CF, art. 144"],
+  ["O poder de polícia exercido pela PRF na fiscalização de trânsito tem como atributos a discricionariedade, a autoexecutoriedade e a coercibilidade.", C, 0, "São os atributos clássicos do poder de polícia, presentes na fiscalização de trânsito.", "Doutrina · CTN, art. 78"],
+  ["A atuação da PRF nas rodovias federais impede a atuação dos demais órgãos de segurança pública nesses locais.", C, 1, "A PRF atua em cooperação com os demais órgãos; sua competência não afasta, por exemplo, a da Polícia Federal ou da polícia civil para investigar.", "CF, art. 144"],
+]);
+}

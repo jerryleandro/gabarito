@@ -4,4 +4,6 @@
 window.CATALOGO = [
   "transpetro-psp-mar-2026",
   "tangara-rn-2026",
+  "prf-policial",
+  "ace-endemias",
 ];

@@ -37,6 +37,8 @@ Banco.adicionarQuestoes("meu-edital", "tema-a", [
 ]);
 ```
 
+Itens Certo/Errado (estilo Cebraspe, como no edital da PRF) usam duas alternativas, `["Certo", "Errado"]`, e o edital declara `embaralharAlternativas: false` para manter essa ordem. Como os arquivos são scripts clássicos, constantes auxiliares ficam dentro de um bloco `{ ... }` para não colidir entre arquivos.
+
 Textos-base (interpretação de texto) entram com `Banco.adicionarTextos(id, { "t1": { titulo, paragrafos: [...], fonte } })`, e as questões que dependem dele recebem um quarto argumento: `Banco.adicionarQuestoes(id, tema, lista, { texto: "t1" })`.
 As alternativas são embaralhadas a cada simulado (desligue com `embaralharAlternativas: false` no edital).
 

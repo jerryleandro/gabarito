@@ -1,0 +1,36 @@
+// PRF · Tema: Direito penal e processual penal · itens Certo/Errado no estilo Cebraspe
+{
+const C = ["Certo", "Errado"];
+Banco.adicionarQuestoes("prf-policial", "penal", [
+  ["Não há crime sem lei anterior que o defina, nem pena sem prévia cominação legal.", C, 0, "Princípio da legalidade (anterioridade), art. 1º do CP e art. 5º, XXXIX, da CF.", "CP, art. 1º"],
+  ["A lei posterior que de qualquer modo favorecer o agente aplica-se aos fatos anteriores, ainda que decididos por sentença condenatória transitada em julgado.", C, 0, "Retroatividade da lei mais benéfica, art. 2º, parágrafo único.", "CP, art. 2º"],
+  ["Quanto ao tempo do crime, o Código Penal adota a teoria do resultado, considerando praticado o crime no momento em que ele se consuma.", C, 1, "O CP adota a teoria da atividade: considera-se praticado o crime no momento da ação ou omissão, ainda que outro seja o momento do resultado (art. 4º).", "CP, art. 4º"],
+  ["Quanto ao lugar do crime, o Código Penal adota a teoria da ubiquidade: considera-se praticado o crime no lugar em que ocorreu a ação ou omissão, bem como onde se produziu ou deveria produzir-se o resultado.", C, 0, "Art. 6º.", "CP, art. 6º"],
+  ["Diz-se o crime tentado quando, iniciada a execução, não se consuma por circunstâncias alheias à vontade do agente, e a pena, salvo disposição em contrário, é a do crime consumado diminuída de um a dois terços.", C, 0, "Art. 14, II e parágrafo único.", "CP, art. 14"],
+  ["Na desistência voluntária, o agente responde pela tentativa do crime que pretendia cometer.", C, 1, "Na desistência voluntária e no arrependimento eficaz, o agente só responde pelos atos já praticados (art. 15).", "CP, art. 15"],
+  ["Não há crime quando o agente pratica o fato em estado de necessidade, em legítima defesa ou em estrito cumprimento de dever legal ou no exercício regular de direito.", C, 0, "Excludentes de ilicitude do art. 23.", "CP, art. 23"],
+  ["O agente que atua amparado por uma excludente de ilicitude não responde pelo excesso, ainda que doloso.", C, 1, "O agente responde pelo excesso doloso ou culposo (art. 23, parágrafo único).", "CP, art. 23, parágrafo único"],
+  ["Entende-se em legítima defesa quem, usando moderadamente dos meios necessários, repele injusta agressão, atual ou iminente, a direito seu ou de outrem.", C, 0, "Art. 25.", "CP, art. 25"],
+  ["Considera-se também em legítima defesa o agente de segurança pública que repele agressão ou risco de agressão a vítima mantida refém durante a prática de crimes.", C, 0, "Parágrafo único do art. 25, incluído pela Lei nº 13.964/2019.", "CP, art. 25, parágrafo único"],
+  ["Subtrair, para si ou para outrem, coisa alheia móvel, mediante grave ameaça ou violência a pessoa, configura o crime de furto qualificado.", C, 1, "Com violência ou grave ameaça à pessoa, o crime é roubo (art. 157). O furto (art. 155) não tem violência contra a pessoa.", "CP, arts. 155 e 157"],
+  ["Constranger alguém, mediante violência ou grave ameaça, com o intuito de obter para si ou para outrem indevida vantagem econômica, a fazer, tolerar que se faça ou deixar de fazer alguma coisa, configura extorsão.", C, 0, "Art. 158.", "CP, art. 158"],
+  ["Adquirir, receber ou transportar, em proveito próprio ou alheio, coisa que sabe ser produto de crime configura receptação.", C, 0, "Art. 180, caput.", "CP, art. 180"],
+  ["Exigir, para si ou para outrem, vantagem indevida, em razão da função, configura o crime de corrupção passiva.", C, 1, "Exigir é concussão (art. 316). Na corrupção passiva (art. 317), o funcionário solicita, recebe ou aceita promessa de vantagem.", "CP, arts. 316 e 317"],
+  ["Oferecer ou prometer vantagem indevida a funcionário público para determiná-lo a praticar, omitir ou retardar ato de ofício configura corrupção ativa.", C, 0, "Art. 333. É o caso do condutor que oferece dinheiro ao policial para não ser multado.", "CP, art. 333"],
+  ["Opor-se à execução de ato legal, mediante violência ou ameaça a funcionário competente para executá-lo, configura o crime de resistência.", C, 0, "Art. 329.", "CP, art. 329"],
+  ["Desobedecer a ordem legal de funcionário público é crime, ainda que não haja violência ou ameaça.", C, 0, "Desobediência, art. 330.", "CP, art. 330"],
+  ["Desacatar funcionário público no exercício da função ou em razão dela deixou de ser crime no Brasil.", C, 1, "O desacato continua tipificado no art. 331 do CP, e o STF reconheceu sua compatibilidade com a Constituição.", "CP, art. 331"],
+  ["Falsificar, no todo ou em parte, documento público ou alterar documento público verdadeiro configura crime contra a fé pública.", C, 0, "Art. 297.", "CP, art. 297"],
+  ["Adulterar ou remarcar número de chassi ou qualquer sinal identificador de veículo automotor é crime previsto no Código Penal.", C, 0, "Art. 311.", "CP, art. 311"],
+  ["O inquérito policial é procedimento administrativo, inquisitivo e dispensável para o oferecimento da denúncia, quando o Ministério Público já dispõe de elementos suficientes.", C, 0, "Características clássicas do inquérito (CPP, arts. 12, 39, § 5º).", "CPP"],
+  ["A autoridade policial pode mandar arquivar autos de inquérito quando entender que o fato não constitui crime.", C, 1, "A autoridade policial não pode mandar arquivar autos de inquérito (art. 17 do CPP).", "CPP, art. 17"],
+  ["Nos crimes de ação penal pública incondicionada, o inquérito policial pode ser iniciado de ofício pela autoridade policial.", C, 0, "Art. 5º, I, do CPP.", "CPP, art. 5º"],
+  ["Logo que tiver conhecimento da prática da infração penal, a autoridade policial deverá dirigir-se ao local, providenciando para que não se alterem o estado e a conservação das coisas até a chegada dos peritos criminais.", C, 0, "Art. 6º, I, do CPP: preservação do local de crime.", "CPP, art. 6º"],
+  ["Qualquer do povo poderá e as autoridades policiais e seus agentes deverão prender quem quer que seja encontrado em flagrante delito.", C, 0, "Art. 301 do CPP: flagrante facultativo para o povo e obrigatório para as autoridades.", "CPP, art. 301"],
+  ["Considera-se em flagrante delito quem é encontrado, logo depois do crime, com instrumentos, armas, objetos ou papéis que façam presumir ser ele o autor da infração.", C, 0, "Flagrante presumido (ficto), art. 302, IV.", "CPP, art. 302"],
+  ["Nas infrações permanentes, como o porte ilegal de arma, entende-se o agente em flagrante delito enquanto não cessar a permanência.", C, 0, "Art. 303 do CPP.", "CPP, art. 303"],
+  ["A pessoa presa em flagrante deve ser apresentada ao juiz em até 72 horas para a audiência de custódia.", C, 1, "O prazo é de até 24 horas após a prisão (art. 310 do CPP, com a redação da Lei nº 13.964/2019).", "CPP, art. 310"],
+  ["São inadmissíveis, devendo ser desentranhadas do processo, as provas ilícitas, assim entendidas as obtidas em violação a normas constitucionais ou legais.", C, 0, "Art. 157 do CPP e art. 5º, LVI, da CF.", "CPP, art. 157"],
+  ["Quando a infração deixar vestígios, será indispensável o exame de corpo de delito, direto ou indireto, não podendo supri-lo a confissão do acusado.", C, 0, "Art. 158 do CPP.", "CPP, art. 158"],
+]);
+}
