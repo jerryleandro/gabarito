@@ -109,3 +109,29 @@ Banco.adicionarQuestoes("prf-policial", "penal", [
   ["Ninguém pode ser preso por mais tempo que o necessário para a apresentação ao juiz, e o preso tem direito à audiência de custódia mesmo se a prisão foi em flagrante.", C, 0, "Art. 310 do CPP.", "CPP, art. 310"],
 ]);
 }
+
+// Ampliação · Juizados Especiais Criminais e identificação criminal (Vade Mecum PRF 2026)
+{
+const C = ["Certo", "Errado"];
+Banco.adicionarQuestoes("prf-policial", "penal", [
+  ["Consideram-se infrações penais de menor potencial ofensivo as contravenções penais e os crimes a que a lei comine pena máxima não superior a dois anos, cumulada ou não com multa.", C, 0, "Art. 61 da Lei nº 9.099/1995.", "Lei nº 9.099/1995, art. 61"],
+  ["Crime cuja pena máxima cominada seja de três anos de detenção é considerado infração de menor potencial ofensivo.", C, 1, "O limite é pena máxima não superior a dois anos (art. 61 da Lei nº 9.099/1995).", "Lei nº 9.099/1995, art. 61"],
+  ["Situação hipotética: em uma rodovia federal, um policial rodoviário federal flagrou a prática de infração de menor potencial ofensivo, e o autor do fato assumiu o compromisso de comparecer ao juizado. Nessa situação, lavrado o termo circunstanciado, não se imporá prisão em flagrante nem se exigirá fiança.", C, 0, "Art. 69, parágrafo único, da Lei nº 9.099/1995.", "Lei nº 9.099/1995, art. 69"],
+  ["A transação penal consiste na proposta, pelo Ministério Público, de aplicação imediata de pena restritiva de direitos ou multa, nos crimes de menor potencial ofensivo, desde que presentes os requisitos legais.", C, 0, "Art. 76 da Lei nº 9.099/1995.", "Lei nº 9.099/1995, art. 76"],
+  ["A aceitação da transação penal pelo autor do fato gera reincidência e consta de certidão de antecedentes criminais.", C, 1, "A pena aplicada na transação não importa reincidência e não consta de certidão de antecedentes, sendo registrada apenas para impedir novo benefício em cinco anos (art. 76, §§ 4º e 6º).", "Lei nº 9.099/1995, art. 76"],
+  ["A suspensão condicional do processo pode ser proposta nos crimes em que a pena mínima cominada for igual ou inferior a um ano, abrangidos ou não pela Lei nº 9.099/1995, por dois a quatro anos.", C, 0, "Art. 89 da Lei nº 9.099/1995.", "Lei nº 9.099/1995, art. 89"],
+  ["A suspensão condicional do processo é cabível apenas nas infrações de menor potencial ofensivo.", C, 1, "O critério é a pena mínima igual ou inferior a um ano, abrangidos ou não pela Lei nº 9.099/1995 (art. 89).", "Lei nº 9.099/1995, art. 89"],
+  ["Depende de representação a ação penal relativa aos crimes de lesões corporais leves e de lesões culposas.", C, 0, "Art. 88 da Lei nº 9.099/1995.", "Lei nº 9.099/1995, art. 88"],
+  ["O processo perante o Juizado Especial Criminal orienta-se pelos critérios da oralidade, simplicidade, informalidade, economia processual e celeridade.", C, 0, "Art. 62 da Lei nº 9.099/1995.", "Lei nº 9.099/1995, art. 62"],
+  ["A autoridade policial que tomar conhecimento de infração de menor potencial ofensivo deve instaurar inquérito policial e encaminhá-lo ao Ministério Público no prazo de trinta dias.", C, 1, "Lavra-se termo circunstanciado, encaminhado imediatamente ao Juizado com o autor do fato e a vítima (art. 69).", "Lei nº 9.099/1995, art. 69"],
+  ["O civilmente identificado não será submetido a identificação criminal, salvo nos casos previstos em lei.", C, 0, "Art. 5º, LVIII, da CF e art. 1º da Lei nº 12.037/2009.", "Lei nº 12.037/2009, art. 1º"],
+  ["Para os fins da Lei nº 12.037/2009, a carteira de trabalho, o passaporte e a carteira de identificação funcional atestam a identificação civil, equiparando-se a eles os documentos de identificação militares.", C, 0, "Art. 2º da Lei nº 12.037/2009.", "Lei nº 12.037/2009, art. 2º"],
+  ["Situação hipotética: um indiciado apresentou duas carteiras de identidade com informações conflitantes entre si. Nessa situação, ainda que tenha apresentado documento, ele poderá ser submetido a identificação criminal.", C, 0, "Art. 3º, III, da Lei nº 12.037/2009.", "Lei nº 12.037/2009, art. 3º, III"],
+  ["A apresentação de documento de identidade com rasura ou indício de falsificação não autoriza a identificação criminal, que depende sempre de ordem judicial.", C, 1, "O art. 3º, I, autoriza a identificação criminal nesse caso; a decisão judicial só é exigida na hipótese do inciso IV (identificação essencial às investigações).", "Lei nº 12.037/2009, art. 3º"],
+  ["A identificação criminal inclui o processo datiloscópico e o fotográfico, juntados aos autos da comunicação da prisão em flagrante ou do inquérito.", C, 0, "Art. 5º da Lei nº 12.037/2009.", "Lei nº 12.037/2009, art. 5º"],
+  ["É vedado mencionar a identificação criminal do indiciado em atestados de antecedentes ou em informações não destinadas ao juízo criminal, antes do trânsito em julgado da sentença condenatória.", C, 0, "Art. 6º da Lei nº 12.037/2009.", "Lei nº 12.037/2009, art. 6º"],
+  ["As informações dos bancos de dados de perfis genéticos podem revelar traços somáticos e comportamentais das pessoas, desde que mantido o sigilo.", C, 1, "Os bancos não podem revelar traços somáticos ou comportamentais, exceto a determinação genética de gênero (art. 5º-A, § 1º).", "Lei nº 12.037/2009, art. 5º-A, § 1º"],
+  ["A exclusão do perfil genético do banco de dados ocorre no caso de absolvição do acusado ou, no caso de condenação, mediante requerimento, após vinte anos do cumprimento da pena.", C, 0, "Art. 7º-A da Lei nº 12.037/2009.", "Lei nº 12.037/2009, art. 7º-A"],
+  ["Quando houver necessidade de identificação criminal, a autoridade encarregada deve tomar as providências necessárias para evitar o constrangimento do identificado.", C, 0, "Art. 4º da Lei nº 12.037/2009.", "Lei nº 12.037/2009, art. 4º"],
+]);
+}

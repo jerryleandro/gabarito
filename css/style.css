@@ -172,6 +172,10 @@ legend { font-weight: 700; font-size: 1.15rem; line-height: 1.45; padding: 0; ma
 .feedback:not(:empty) { border-left: 4px solid var(--ok); background: var(--ok-bg); padding: .8rem 1rem; margin: .9rem 0; border-radius: 0 .6rem .6rem 0; }
 .feedback.erro:not(:empty) { border-color: var(--bad); background: var(--bad-bg); }
 .feedback p { margin: .35rem 0; }
+.feedback.neutro:not(:empty) { border-color: var(--muted); background: #eef0f5; }
+.comando { font-size: .95rem; color: var(--muted); font-style: italic; margin: .2rem 0 .5rem; }
+.alternativa.branco { color: var(--muted); border-style: dashed; }
+.alternativa.branco.marcada { background: #eef0f5; border-color: var(--muted); border-style: solid; }
 .acoes { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
 .dica { margin-left: auto; }
 .resultado { scroll-margin-top: 8rem; }

@@ -37,7 +37,7 @@ Banco.adicionarQuestoes("meu-edital", "tema-a", [
 ]);
 ```
 
-Itens Certo/Errado (estilo Cebraspe, como no edital da PRF) usam duas alternativas, `["Certo", "Errado"]`, e o edital declara `embaralharAlternativas: false` para manter essa ordem. Como os arquivos são scripts clássicos, constantes auxiliares ficam dentro de um bloco `{ ... }` para não colidir entre arquivos.
+Itens Certo/Errado (estilo Cebraspe, como no edital da PRF) usam duas alternativas, `["Certo", "Errado"]`, e o edital declara `embaralharAlternativas: false` para manter essa ordem. Com `modelo: "certo-errado"` no edital, o simulado segue o padrão Cebraspe: botões Certo, Errado e Em branco (atalhos C, E e B), comando antes de cada item (campo `comando` do tema ou da questão; o padrão é "Julgue o item a seguir.") e nota líquida, em que cada item errado anula um certo. Como os arquivos são scripts clássicos, constantes auxiliares ficam dentro de um bloco `{ ... }` para não colidir entre arquivos.
 
 Textos-base (interpretação de texto) entram com `Banco.adicionarTextos(id, { "t1": { titulo, paragrafos: [...], fonte } })`, e as questões que dependem dele recebem um quarto argumento: `Banco.adicionarQuestoes(id, tema, lista, { texto: "t1" })`.
 As alternativas são embaralhadas a cada simulado (desligue com `embaralharAlternativas: false` no edital).

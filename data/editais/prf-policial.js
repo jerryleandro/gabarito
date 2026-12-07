@@ -1,5 +1,6 @@
 // Banco de questões · Polícia Rodoviária Federal · cargo de Policial Rodoviário Federal
-// Base: conteúdo programático do último edital (Edital nº 1 – PRF, 2021, Cebraspe) e o material de estudo do aluno.
+// Base: conteúdo programático do último edital (Edital nº 1 – PRF, 2021, Cebraspe), o material de estudo do aluno
+// e a legislação reunida no Vade Mecum PRF 2026 (Resoluções do CONTRAN, carreira da PRF, governança, tratados).
 // Não há edital novo publicado; confira o edital quando sair.
 Banco.registrar({
   id: "prf-policial",
@@ -10,10 +11,12 @@ Banco.registrar({
   uf: "Nacional",
   cor: "#1f3a68",
   titulo: "PRF · Policial Rodoviário Federal",
-  descricao: "Itens Certo/Errado no estilo Cebraspe sobre o conteúdo do cargo de Policial Rodoviário Federal: legislação de trânsito, direito, legislação especial, direitos humanos, ética, português, raciocínio lógico e informática.",
+  descricao: "Itens Certo/Errado no padrão Cebraspe, com nota líquida, sobre o conteúdo do cargo de Policial Rodoviário Federal: legislação de trânsito e resoluções do CONTRAN, legislação da PRF, direito, legislação especial, direitos humanos, ética, português, raciocínio lógico e informática.",
   // Itens Certo/Errado: a ordem "Certo, Errado" fica fixa.
   embaralharAlternativas: false,
-  introducao: "Não há edital novo publicado. Os temas seguem o conteúdo programático do último concurso (2021), organizado pelo Cebraspe, que cobra itens no modelo Certo/Errado: na prova, cada item errado anula um item certo, e deixar em branco não pontua nem desconta. Responda A para Certo e B para Errado. Física e Geopolítica, que também caem na prova, não têm questões aqui porque não vieram no material.",
+  // Modelo Cebraspe: botões Certo, Errado e Em branco, com nota líquida.
+  modelo: "certo-errado",
+  introducao: "Não há edital novo nem banca definida para o próximo concurso. Os temas seguem o conteúdo programático do último concurso (2021) e a legislação do Vade Mecum PRF 2026, no padrão do Cebraspe, banca de 2021: cada item traz um comando (\"julgue o item a seguir\"), muitos partem de uma situação hipotética, e a nota é líquida, porque cada item errado anula um certo e o item deixado em branco não pontua nem desconta. Responda C para Certo, E para Errado e B para deixar em branco. Física e Geopolítica, que também caem na prova, não têm questões aqui porque não vieram no material.",
   numeros: [
     { valor: "C/E", rotulo: "Itens Certo/Errado · Cebraspe" },
     { valor: "1 errado = −1 certo", rotulo: "Critério de correção" },
@@ -24,6 +27,7 @@ Banco.registrar({
     {
       id: "transito",
       nome: "Legislação de trânsito (CTB)",
+      comando: "Acerca da legislação de trânsito, julgue o item a seguir.",
       resumo: [
         "O Código de Trânsito Brasileiro (Lei nº 9.503/1997) é o bloco mais pesado da prova. Trânsito é a utilização das vias por pessoas, veículos e animais, isolados ou em grupos, conduzidos ou não, para circulação, parada, estacionamento e operação de carga ou descarga. O trânsito em condições seguras é direito de todos e dever dos órgãos do Sistema Nacional de Trânsito (SNT).",
         "O CONTRAN é o coordenador do SNT e órgão máximo normativo e consultivo. A PRF é órgão executivo rodoviário da União (art. 20): faz o patrulhamento ostensivo, fiscaliza, autua, aplica penalidades e medidas administrativas, atende sinistros e executa a fiscalização de peso e dimensões nas rodovias e estradas federais.",
@@ -34,18 +38,33 @@ Banco.registrar({
       referencia: "Lei nº 9.503/1997 (CTB), com as alterações da Lei nº 14.071/2020",
     },
     {
+      id: "contran",
+      nome: "Resoluções do CONTRAN",
+      comando: "Com base nas resoluções do Conselho Nacional de Trânsito (CONTRAN), julgue o item a seguir.",
+      resumo: [
+        "Alcoolemia (Res. nº 432/2013): a alteração da capacidade psicomotora é confirmada por exame de sangue, exames laboratoriais, etilômetro ou constatação de sinais pelo agente (sempre um conjunto de sinais, descritos no auto ou em termo próprio). A infração do art. 165 do CTB se caracteriza por qualquer concentração de álcool no sangue ou por medição igual ou superior a 0,05 mg/L no etilômetro, descontado o erro máximo admissível; o crime do art. 306, por 6 dg/L de sangue ou 0,34 mg/L de ar alveolar. Quem recusa os testes responde pelas penalidades do art. 165.",
+        "Velocidade (Res. nº 798/2020): o medidor fixo pode ser controlador ou redutor (este com display obrigatório), sempre precedido de placa R-19 fixa. O portátil só é usado em vias urbanas com limite de 60 km/h ou mais e, nas rurais, em rodovias de 80 km/h ou mais e em estradas de 60 km/h ou mais. A velocidade considerada é a medida menos o erro máximo admitido. Veículo leve é o de até 3.500 kg de PBT.",
+        "Multas (Res. nº 918/2022): a notificação da autuação deve ser expedida em até 30 dias da infração, sob pena de arquivamento do auto; a notificação da penalidade, em até 180 dias. Para infrações leves ou médias, aplica-se a advertência por escrito (art. 267 do CTB). Paga-se 80% do valor até o vencimento, ou 60% pelo sistema de notificação eletrônica, renunciando à defesa e ao recurso. Os prazos correm em dias consecutivos, excluindo o dia da notificação.",
+        "Documentos e danos: o CRLV-e (Res. nº 809/2020) reúne CRV e CLA, pode ser apresentado no aplicativo oficial ou impresso em papel A4 comum, e só é expedido após a quitação de débitos. Pela Res. nº 810/2020, o agente classifica o dano em pequena, média ou grande monta; o veículo com dano de grande monta é irrecuperável e deve ter o registro baixado.",
+        "Equipamentos e cargas: o pneu não pode ter sulcos com menos de 1,6 mm, e pneu reformado é proibido em motocicletas e no eixo dianteiro de ônibus (Res. nº 913/2022). A transmitância luminosa mínima é de 70% no para-brisa e nas áreas indispensáveis à dirigibilidade e de 28% nas demais (Res. nº 960/2022). Dimensões máximas sem autorização especial: 2,60 m de largura, 4,40 m de altura e 14 m de comprimento para veículo simples (Res. nº 882/2021). Mototaxista e motofretista precisam ter 21 anos e dois anos de habilitação na categoria A (Res. nº 943/2022); crianças com menos de 10 anos e menos de 1,45 m viajam no banco traseiro, em dispositivo de retenção (Res. nº 819/2021).",
+      ],
+      referencia: "Vade Mecum PRF 2026 · Resoluções CONTRAN nº 432/2013, 798/2020, 918/2022, 809/2020, 810/2020, 911/2022, 913/2022, 938/2022, 940/2022, 960/2022, 970/2022, 882/2021, 902/2022, 945/2022, 946/2022, 955/2022, 886/2021, 923/2022, 819/2021, 943/2022, 996/2023 e 973/2022",
+    },
+    {
       id: "prf",
       nome: "Legislação relativa à PRF",
+      comando: "Com relação à legislação relativa à Polícia Rodoviária Federal, julgue o item a seguir.",
       resumo: [
         "A PRF é órgão permanente, organizado e mantido pela União e estruturado em carreira, que se destina, na forma da lei, ao patrulhamento ostensivo das rodovias federais (CF, art. 144, § 2º). Integra o rol do art. 144, ao lado da Polícia Federal, da Polícia Ferroviária Federal, das polícias civis, das polícias militares e corpos de bombeiros militares e das polícias penais. As guardas municipais (§ 8º) não estão nesse rol.",
         "A PRF não é polícia judiciária: a apuração de infrações penais cabe à Polícia Federal e às polícias civis. No campo do trânsito, o art. 20 do CTB detalha suas competências, e o Decreto nº 1.655/1995 trata das competências da PRF.",
         "Segurança pública é dever do Estado, direito e responsabilidade de todos, exercida para a preservação da ordem pública e da incolumidade das pessoas e do patrimônio.",
       ],
-      referencia: "CF, art. 144 · CTB, art. 20 · Decreto nº 1.655/1995",
+      referencia: "CF, art. 144 · CTB, art. 20 · Decreto nº 1.655/1995 · Leis nº 9.654/1998, 12.855/2013 e 13.712/2018 · Decretos nº 8.282/2014 e 11.348/2023 · Lei nº 5.970/1973",
     },
     {
       id: "administrativo",
       nome: "Direito administrativo",
+      comando: "Acerca do direito administrativo, julgue o item a seguir.",
       resumo: [
         "Princípios expressos (CF, art. 37): legalidade, impessoalidade, moralidade, publicidade e eficiência (LIMPE). Descentralização cria outra pessoa jurídica (administração indireta: autarquias, fundações, empresas públicas e sociedades de economia mista); desconcentração distribui competências entre órgãos da mesma pessoa.",
         "Ato administrativo: requisitos competência, finalidade, forma, motivo e objeto; atributos presunção de legitimidade, imperatividade, autoexecutoriedade e tipicidade. Anulação por ilegalidade (efeitos ex tunc); revogação por conveniência e oportunidade (ex nunc), só pela própria Administração.",
@@ -57,6 +76,7 @@ Banco.registrar({
     {
       id: "constitucional",
       nome: "Direito constitucional",
+      comando: "Com base na Constituição Federal de 1988, julgue o item a seguir.",
       resumo: [
         "Direitos e garantias fundamentais (art. 5º): igualdade, legalidade, inviolabilidade do domicílio (salvo flagrante delito, desastre, prestação de socorro ou, durante o dia, por determinação judicial), sigilo das comunicações e remédios constitucionais (habeas corpus, habeas data, mandado de segurança, mandado de injunção, ação popular).",
         "Nacionalidade: brasileiros natos e naturalizados; cargos privativos de brasileiro nato incluem Presidente e Vice, Presidentes da Câmara e do Senado, Ministros do STF, carreira diplomática, oficial das Forças Armadas e Ministro de Estado da Defesa. Direitos políticos: voto obrigatório dos 18 aos 70 anos e facultativo para analfabetos, maiores de 70 e jovens de 16 e 17 anos.",
@@ -67,16 +87,18 @@ Banco.registrar({
     {
       id: "penal",
       nome: "Direito penal e processual penal",
+      comando: "Acerca do direito penal e do direito processual penal, julgue o item a seguir.",
       resumo: [
         "Princípio da legalidade: não há crime sem lei anterior que o defina nem pena sem prévia cominação legal. Tempo do crime: teoria da atividade (art. 4º). Lugar do crime: teoria da ubiquidade (art. 6º). A lei penal mais benéfica retroage.",
         "Fato típico: conduta, resultado, nexo causal e tipicidade. Crime tentado: punido com a pena do consumado diminuída de um a dois terços. Excludentes de ilicitude: estado de necessidade, legítima defesa, estrito cumprimento de dever legal e exercício regular de direito, e o agente responde pelo excesso doloso ou culposo.",
         "Inquérito policial: procedimento administrativo, inquisitivo, escrito, sigiloso e dispensável; a autoridade policial não pode mandar arquivá-lo. Prisão em flagrante: qualquer do povo pode e as autoridades policiais e seus agentes devem prender quem esteja em flagrante delito (CPP, art. 301). O preso é apresentado em até 24 horas na audiência de custódia.",
       ],
-      referencia: "Código Penal · Código de Processo Penal",
+      referencia: "Código Penal · Código de Processo Penal · Leis nº 9.099/1995 e 12.037/2009",
     },
     {
       id: "especial",
       nome: "Legislação especial",
+      comando: "Com relação à legislação penal especial, julgue o item a seguir.",
       resumo: [
         "Estatuto do Desarmamento (Lei nº 10.826/2003): porte ilegal de arma de uso permitido (art. 14) tem pena de reclusão de 2 a 4 anos; posse irregular (art. 12), detenção de 1 a 3 anos; posse ou porte de arma de uso restrito (art. 16), reclusão de 3 a 6 anos.",
         "Lei de Drogas (Lei nº 11.343/2006): o usuário (art. 28) não está sujeito a pena privativa de liberdade; tráfico (art. 33) tem reclusão de 5 a 15 anos, com redução de um sexto a dois terços para o réu primário, de bons antecedentes, que não se dedique a atividades criminosas nem integre organização criminosa (§ 4º).",
@@ -88,26 +110,29 @@ Banco.registrar({
     {
       id: "direitos-humanos",
       nome: "Direitos humanos e cidadania",
+      comando: "Acerca dos direitos humanos, julgue o item a seguir.",
       resumo: [
         "Direitos humanos são universais, indivisíveis, interdependentes, inalienáveis, imprescritíveis e históricos. A classificação em gerações (dimensões) liga a 1ª às liberdades civis e políticas, a 2ª aos direitos sociais, econômicos e culturais e a 3ª à fraternidade (meio ambiente, paz, desenvolvimento).",
         "Na Constituição: tratados de direitos humanos aprovados em cada Casa do Congresso, em dois turnos, por três quintos dos votos equivalem a emendas constitucionais (art. 5º, § 3º); os demais, segundo o STF, têm status supralegal. A prevalência dos direitos humanos rege o Brasil nas relações internacionais (art. 4º, II).",
         "O Programa Nacional de Direitos Humanos (PNDH-3) foi aprovado pelo Decreto nº 7.037/2009. A Declaração Universal dos Direitos Humanos foi proclamada pela ONU em 1948.",
       ],
-      referencia: "CF/1988 · Declaração Universal de 1948 · Decreto nº 7.037/2009",
+      referencia: "CF/1988 · Declaração Universal de 1948 · Pacto de São José da Costa Rica (Decreto nº 678/1992) · Pacto Internacional sobre Direitos Civis e Políticos (Decreto nº 592/1992) · Decreto nº 7.037/2009",
     },
     {
       id: "etica",
       nome: "Ética no serviço público",
+      comando: "Acerca da ética, da integridade e da transparência no serviço público, julgue o item a seguir.",
       resumo: [
         "Ética é a reflexão sobre os valores e princípios que orientam a conduta; moral é o conjunto de normas e costumes de um grupo. No serviço público, a ética se liga aos princípios da administração e à cidadania.",
         "Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal (Decreto nº 1.171/1994): a dignidade, o decoro, o zelo, a eficácia e a consciência dos princípios morais são primados maiores. Toda pessoa tem direito à verdade, e o servidor não pode omiti-la ou falseá-la, ainda que contrária aos interesses da própria pessoa interessada ou da Administração.",
         "Cada órgão deve criar uma Comissão de Ética, e a pena aplicável por ela é a de censura, cuja fundamentação constará do parecer assinado por todos os seus integrantes.",
       ],
-      referencia: "Decreto nº 1.171/1994",
+      referencia: "Decretos nº 1.171/1994, 6.029/2007, 9.203/2017 e 7.203/2010 · Código de Conduta da Alta Administração Federal · Leis nº 12.527/2011 e 12.813/2013",
     },
     {
       id: "portugues",
       nome: "Língua Portuguesa",
+      comando: "Julgue o item a seguir, relativo ao uso da língua portuguesa.",
       resumo: [
         "O Cebraspe cobra interpretação, reescrita e gramática aplicada ao texto, em itens Certo/Errado: a reescrita só é correta se mantiver a correção gramatical e o sentido original.",
         "Pontos frequentes: concordância (haver no sentido de existir é impessoal), regência e crase, emprego da vírgula (não se separa sujeito do verbo), colocação pronominal, valor semântico de conectores e uso dos pronomes relativos.",
@@ -118,6 +143,7 @@ Banco.registrar({
     {
       id: "rlm",
       nome: "Raciocínio lógico-matemático",
+      comando: "Julgue o item a seguir, relativo a raciocínio lógico-matemático.",
       resumo: [
         "Lógica proposicional: a conjunção (p ∧ q) só é verdadeira se ambas forem verdadeiras; a disjunção (p ∨ q) só é falsa se ambas forem falsas; a condicional (p → q) só é falsa quando p é verdadeira e q é falsa; a bicondicional é verdadeira quando p e q têm o mesmo valor.",
         "Equivalências: p → q equivale a ~q → ~p e a ~p ∨ q. Negações (De Morgan): ~(p ∧ q) ≡ ~p ∨ ~q; ~(p ∨ q) ≡ ~p ∧ ~q; ~(p → q) ≡ p ∧ ~q. A negação de \"todo A é B\" é \"algum A não é B\".",
@@ -128,6 +154,7 @@ Banco.registrar({
     {
       id: "informatica",
       nome: "Informática",
+      comando: "Acerca de noções de informática, julgue o item a seguir.",
       resumo: [
         "Internet é a rede mundial pública; intranet é uma rede privada, de uso interno de uma organização, que usa as mesmas tecnologias e protocolos da internet (TCP/IP, HTTP); extranet é a parte da intranet acessível a parceiros externos.",
         "Segurança: vírus precisa de um hospedeiro e da execução do arquivo; worm se propaga sozinho pela rede; cavalo de troia se disfarça de programa legítimo; ransomware sequestra dados e cobra resgate; spyware coleta informações. Firewall filtra o tráfego de rede; antivírus detecta e remove códigos maliciosos.",
@@ -138,6 +165,7 @@ Banco.registrar({
   ],
   arquivos: [
     "prf-policial/transito.js",
+    "prf-policial/contran.js",
     "prf-policial/prf.js",
     "prf-policial/administrativo.js",
     "prf-policial/constitucional.js",

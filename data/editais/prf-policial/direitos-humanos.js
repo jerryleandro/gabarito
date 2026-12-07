@@ -108,3 +108,24 @@ Banco.adicionarQuestoes("prf-policial", "direitos-humanos", [
   ["O Mecanismo Nacional de Prevenção e Combate à Tortura foi criado pela Lei nº 12.847/2013.", C, 0, "Em cumprimento ao Protocolo Facultativo à Convenção contra a Tortura.", "Lei nº 12.847/2013"],
 ]);
 }
+
+// Ampliação · Pacto de São José e Pacto Internacional sobre Direitos Civis e Políticos (Vade Mecum PRF 2026)
+{
+const C = ["Certo", "Errado"];
+Banco.adicionarQuestoes("prf-policial", "direitos-humanos", [
+  ["Segundo o Pacto Internacional sobre Direitos Civis e Políticos, ninguém poderá ser preso apenas por não poder cumprir com uma obrigação contratual.", C, 0, "Artigo 11 do Pacto (Decreto nº 592/1992).", "PIDCP, art. 11"],
+  ["O Pacto Internacional sobre Direitos Civis e Políticos proíbe submeter qualquer pessoa, sem seu livre consentimento, a experiências médicas ou científicas.", C, 0, "Artigo 7 do Pacto, que também proíbe a tortura e as penas ou tratamentos cruéis, desumanos ou degradantes.", "PIDCP, art. 7"],
+  ["De acordo com o Pacto Internacional sobre Direitos Civis e Políticos, a pessoa presa deve ser informada das razões da prisão e notificada, sem demora, das acusações formuladas contra ela.", C, 0, "Artigo 9, item 2, do Pacto.", "PIDCP, art. 9"],
+  ["Segundo o Pacto Internacional sobre Direitos Civis e Políticos, as pessoas processadas devem, salvo em circunstâncias excepcionais, ser separadas das condenadas e receber tratamento condizente com sua condição de não condenadas.", C, 0, "Artigo 10, item 2, a, do Pacto.", "PIDCP, art. 10"],
+  ["Em situações excepcionais que ameacem a existência da nação, os Estados Partes podem suspender quaisquer direitos do Pacto Internacional sobre Direitos Civis e Políticos, inclusive a proibição da tortura.", C, 1, "A suspensão é admitida na estrita medida exigida, mas não alcança direitos como a vida e a proibição da tortura (artigo 4, item 2).", "PIDCP, art. 4"],
+  ["O Pacto Internacional sobre Direitos Civis e Políticos determina que será proibida por lei qualquer propaganda em favor da guerra.", C, 0, "Artigo 20, item 1, do Pacto.", "PIDCP, art. 20"],
+  ["Segundo o Pacto Internacional sobre Direitos Civis e Políticos, todas as pessoas são iguais perante os tribunais e têm direito de ser ouvidas publicamente por tribunal competente, independente e imparcial.", C, 0, "Artigo 14, item 1, do Pacto.", "PIDCP, art. 14"],
+  ["Nos termos do Pacto Internacional sobre Direitos Civis e Políticos, nos países que não aboliram a pena de morte, ela pode ser imposta a qualquer crime, independentemente de sua gravidade.", C, 1, "A pena de morte só pode ser imposta nos casos de crimes mais graves, conforme a lei vigente à época do crime (artigo 6, item 2).", "PIDCP, art. 6"],
+  ["A Convenção Americana sobre Direitos Humanos estabelece que ninguém deve ser detido por dívidas, exceto em virtude de inadimplemento de obrigação alimentar.", C, 0, "Artigo 7, item 7, do Pacto de São José da Costa Rica. Por isso o STF afastou a prisão civil do depositário infiel (Súmula Vinculante 25).", "Convenção Americana, art. 7.7"],
+  ["Segundo a Convenção Americana sobre Direitos Humanos, a pena não pode passar da pessoa do delinquente.", C, 0, "Artigo 5, item 3, do Pacto de São José da Costa Rica.", "Convenção Americana, art. 5.3"],
+  ["Pela Convenção Americana sobre Direitos Humanos, a pena de morte pode ser restabelecida nos Estados que a tenham abolido, desde que por lei aprovada pelo parlamento.", C, 1, "Não se pode restabelecer a pena de morte nos Estados que a hajam abolido (artigo 4, item 3).", "Convenção Americana, art. 4.3"],
+  ["A Convenção Americana sobre Direitos Humanos assegura à pessoa acusada de delito a presunção de inocência enquanto não for legalmente comprovada sua culpa.", C, 0, "Artigo 8, item 2, do Pacto de São José da Costa Rica.", "Convenção Americana, art. 8.2"],
+  ["Segundo a Convenção Americana sobre Direitos Humanos, o direito à vida deve ser protegido pela lei e, em geral, desde o momento da concepção.", C, 0, "Artigo 4, item 1, do Pacto de São José da Costa Rica.", "Convenção Americana, art. 4.1"],
+  ["A Convenção Americana sobre Direitos Humanos permite a aplicação da pena de morte a pessoas que, no momento do crime, tinham menos de dezoito anos, desde que o crime seja de extrema gravidade.", C, 1, "Não se impõe pena de morte a quem, no momento do crime, tinha menos de 18 ou mais de 70 anos, nem às mulheres em estado de gravidez (artigo 4, item 5).", "Convenção Americana, art. 4.5"],
+]);
+}

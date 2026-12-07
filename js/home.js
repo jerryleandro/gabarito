@@ -46,11 +46,12 @@
     bloco.hidden = !h.length;
     document.getElementById("historico").replaceChildren(...h.map((r) => {
       const nomes = r.editais.map((id) => (Banco.porId(id) || { concurso: id }).concurso).join(", ");
-      const pct = Math.round((r.certas / r.total) * 100);
+      const liq = r.liquida !== undefined;
+      const pct = Math.max(0, Math.round(((liq ? r.liquida : r.certas) / r.total) * 100));
       return el("li", { class: "card" },
         el("span", {}, el("strong", {}, nomes), r.rotulo ? ` · ${r.rotulo}` : "", el("br"),
           el("small", {}, new Date(r.data).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }))),
-        el("span", { class: "nota" }, `${r.certas}/${r.total} · ${pct}%`));
+        el("span", { class: "nota" }, liq ? `nota líquida ${r.liquida}/${r.total} · ${pct}%` : `${r.certas}/${r.total} · ${pct}%`));
     }));
   }
   document.getElementById("limpar").addEventListener("click", () => { Banco.limparHistorico(); mostrarHistorico(); });
